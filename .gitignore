@@ -1,0 +1,28 @@
+# Python compiled files
+*.pyc
+__pycache__/
+*.pyo
+*.pyd
+
+# Virtual environment
+venv/
+lastproject/
+env/
+
+# Django
+db.sqlite3
+*.log
+*.pot
+*.py[cod]
+
+# Media and static files
+media/
+staticfiles/
+
+# IDE/editor files
+.vscode/
+*.idea/
+*.sublime-project
+*.sublime-workspace
+
+*.pkl

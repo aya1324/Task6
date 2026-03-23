@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fare Prediction</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'myapp/style.css' %}">
+</head>
+<body>
+    <h1>Taxi Fare Prediction</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        Car Condition: <input type="text" name="car_condition"><br>
+        Weather: <input type="text" name="weather"><br>
+        Traffic Condition: <input type="text" name="traffic_condition"><br>
+        Pickup Longitude: <input type="text" name="pickup_longitude"><br>
+        Pickup Latitude: <input type="text" name="pickup_latitude"><br>
+        Dropoff Longitude: <input type="text" name="dropoff_longitude"><br>
+        Dropoff Latitude: <input type="text" name="dropoff_latitude"><br>
+        Passenger Count: <input type="text" name="passenger_count"><br>
+        Hour: <input type="text" name="hour"><br>
+        Day: <input type="text" name="day"><br>
+        Month: <input type="text" name="month"><br>
+        Weekday: <input type="text" name="weekday"><br>
+        Year: <input type="text" name="year"><br>
+        JFK Dist: <input type="text" name="jfk_dist"><br>
+        EWR Dist: <input type="text" name="ewr_dist"><br>
+        LGA Dist: <input type="text" name="lga_dist"><br>
+        SOL Dist: <input type="text" name="sol_dist"><br>
+        NYC Dist: <input type="text" name="nyc_dist"><br>
+        Distance: <input type="text" name="distance"><br>
+        Bearing: <input type="text" name="bearing"><br>
+        <input type="submit" value="Predict Fare">
+    </form>
+
+    {% if prediction %}
+        <h2>Predicted Fare: {{ prediction }}</h2>
+    {% elif error %}
+        <p>{{ error }}</p>
+    {% endif %}
+</body>
+</html>
